@@ -1,0 +1,90 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1d2b53"><link rel="icon" href="favicon-32.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Pixelify+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#1d2b53;--paper:#fff1e8;--yellow:#ffec27;--lime:#00e436;--red:#ff004d;--gray:#c2c3c7;--sky:#29adff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -10%,#3a3f8a 0,#1d2b53 45%,#0f1530 100%) fixed;color:var(--paper);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+main{max-width:720px;margin:0 auto;padding:22px 16px 60px}
+.topo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.topo img{width:48px;height:48px;image-rendering:pixelated;border:3px solid #000;box-shadow:3px 3px 0 #000}
+.topo b{font:600 20px "Pixelify Sans",system-ui,sans-serif;color:var(--yellow);text-shadow:2px 2px 0 #000;line-height:1.1}
+h1{font:600 clamp(26px,7vw,34px)/1.15 "Pixelify Sans",system-ui,sans-serif;color:var(--yellow);text-shadow:3px 3px 0 #000;margin:6px 0 4px}
+h2{font:600 21px/1.3 "Pixelify Sans",system-ui,sans-serif;color:var(--yellow);margin:28px 0 8px;text-shadow:2px 2px 0 #000}
+small,.mini{color:#d8d2e6;font-size:15px}
+p,li{margin:8px 0}ul,ol{padding-left:24px}
+a{color:#8fd3ff;text-underline-offset:3px}
+.card{background:#1b1433;border:4px solid #000;box-shadow:0 0 0 3px var(--paper),6px 6px 0 #000;padding:14px 16px;margin:18px 0}
+.card.amarelo{box-shadow:0 0 0 3px var(--yellow),6px 6px 0 #000}
+.card.vermelho{box-shadow:0 0 0 3px var(--red),6px 6px 0 #000}
+.card.verde{box-shadow:0 0 0 3px var(--lime),6px 6px 0 #000}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 18px;font:600 18px "Pixelify Sans",system-ui,sans-serif;color:#000;background:var(--yellow);border:4px solid #000;box-shadow:inset -4px -4px 0 #0004,inset 4px 4px 0 #fff6,4px 4px 0 #000;text-decoration:none;cursor:pointer}
+.bt:active{transform:translate(3px,3px);box-shadow:inset -4px -4px 0 #0004,1px 1px 0 #000}
+.bt.vermelho{background:var(--red);color:var(--paper)}.bt.cinza{background:var(--gray)}.bt.verde{background:var(--lime)}
+.bt.full{width:100%;margin-top:10px}
+.links{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:26px}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
+.hide{display:none!important}
+#dlg{position:fixed;inset:0;background:#000c;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9}
+#dlg>div{max-width:440px;width:100%}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+</style>
+<title>Apagar conta e dados · Trilha do Concurso</title></head><body><main>
+<div class="topo"><img src="icon-192.png" alt=""><b>Trilha do<br>Concurso</b></div>
+<h1>Apagar conta e dados</h1>
+<p>Aqui você apaga, para sempre, o que o Trilha do Concurso guardou sobre você.</p>
+
+<div class="card" id="estado" aria-live="polite"><b>Neste aparelho</b><p id="eLoc">Verificando…</p><b>Conta</b><p id="eConta">Verificando…</p></div>
+
+<div id="acao">
+<h2>O que será apagado</h2>
+<ul><li>Todo o progresso deste aparelho: herói, XP, estrelas, itens, cidade, caderno de erros, redações e configurações.</li>
+<li id="liConta" class="hide">A sua conta (e-mail e senha), o progresso guardado nela e o seu nome no ranking.</li></ul>
+<p class="mini">Não dá para desfazer. Se quiser guardar uma cópia antes, volte ao jogo e use <b>Cópia de segurança</b>.</p>
+<button class="bt vermelho full" id="apagar">Apagar meus dados</button>
+</div>
+
+<div class="card verde hide" id="ok" role="status"><b>Pronto, tudo apagado.</b><p id="okTx">Os dados deste aparelho foram apagados. Ao abrir o jogo, ele começa do zero, como na primeira vez.</p><a class="bt verde full" href="./">Começar do zero ▸</a></div>
+<div class="card vermelho hide" id="erro" role="alert"><b>Não deu certo</b><p id="erTx"></p><button class="bt full" id="erDe">Tentar de novo</button><button class="bt cinza full hide" id="soLocal">Apagar só os dados deste aparelho</button></div>
+
+<h2>Em outro aparelho</h2>
+<p>Esta página apaga os dados do aparelho em que ela está aberta. Para apagar a conta de outro aparelho, abra o jogo nele, entre na sua conta e use <b>Minha conta › Apagar minha conta</b>, ou abra esta página nele.</p>
+<h2>O que pode continuar</h2>
+<ul><li>Estatísticas de uso anônimas, que não estão ligadas ao seu nome nem ao seu e-mail.</li>
+<li>Se o jogo estiver aberto em outra aba, feche essa aba antes de apagar.</li></ul>
+
+<a class="bt cinza full" href="./">◂ Voltar ao jogo</a>
+<div class="links"><a href="privacidade.html">Política de privacidade</a></div>
+</main>
+<div id="dlg" class="hide" role="dialog" aria-modal="true" aria-labelledby="dT"><div class="card vermelho"><b id="dT" style="font:600 22px 'Pixelify Sans',system-ui,sans-serif;color:#ffec27">Apagar para sempre?</b><p id="dTx"></p><button class="bt vermelho full" id="dSim">Sim, apagar tudo</button><button class="bt cinza full" id="dNao">Cancelar</button></div></div>
+<script>
+(()=>{const FB={key:"AIzaSyBvs-0wQFRKFVSTyH8zJHe0ZZXvQS1hW7w",proj:"trilha-do-concurso"},SK="trilha.sessao",$=i=>document.getElementById(i);
+const sess=()=>{for(const st of[sessionStorage,localStorage])try{const v=JSON.parse(st.getItem(SK)||"null");if(v&&v.rt)return v}catch(e){}return null};
+const prog=()=>{try{return JSON.parse(localStorage.getItem("trilhaConcurso.v3")||"null")}catch(e){return null}};
+const txt=(e,t)=>{e.textContent=t};
+function mostra(){const p=prog(),s=sess();
+ txt($("eLoc"),p?`Herói ${p.name||"sem nome"}, ${p.xp||0} XP, ${Object.keys(p.stars||{}).length} fases com estrela.`:"Nenhum progresso salvo.");
+ txt($("eConta"),s?`Conectado como ${s.email||"sua conta"}.`:"Nenhuma conta conectada neste aparelho.");
+ $("liConta").classList.toggle("hide",!s);if(!p&&!s){$("apagar").disabled=true;$("apagar").textContent="Não há dados para apagar"}}
+const pede=async(u,o)=>{let r;try{r=await fetch(u,o)}catch(e){const x=Error("Sem conexão com a internet. Nada foi apagado. Conecte-se e tente de novo.");x.rede=1;throw x}const j=await r.json().catch(()=>({}));if(!r.ok){const c=String(j.error&&(j.error.message||j.error)||"").split(" ")[0],x=Error(c);x.c=c;x.st=r.status;throw x}return j};
+async function apagaConta(s){const t=await pede(`https://securetoken.googleapis.com/v1/token?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(s.rt)});
+ const h={Authorization:"Bearer "+t.id_token},B=`https://firestore.googleapis.com/v1/projects/${FB.proj}/databases/(default)/documents/`;
+ for(const p of["ranking/","jogadores/"])try{await pede(B+p+t.user_id,{method:"DELETE",headers:h})}catch(e){if(e.rede||e.st!==404)throw e}
+ await pede(`https://identitytoolkit.googleapis.com/v1/accounts:delete?key=${FB.key}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({idToken:t.id_token})})}
+async function apagaLocal(){for(const st of[localStorage,sessionStorage])try{Object.keys(st).filter(k=>/^trilha/i.test(k)).forEach(k=>st.removeItem(k))}catch(e){}
+ try{indexedDB.deleteDatabase("trilha-arte")}catch(e){}
+ try{document.cookie.split(";").map(c=>c.split("=")[0].trim()).filter(k=>/^_ga/.test(k)).forEach(k=>{document.cookie=k+"=;max-age=0;path=/";document.cookie=k+"=;max-age=0;path=/;domain="+location.hostname})}catch(e){}}
+function fim(conta){$("acao").classList.add("hide");$("erro").classList.add("hide");$("ok").classList.remove("hide");txt($("okTx"),(conta?"Sua conta, o progresso dela e seu nome no ranking foram apagados. ":"")+"Os dados deste aparelho foram apagados. Ao abrir o jogo, ele começa do zero, como na primeira vez.");mostra();$("ok").scrollIntoView({block:"center"})}
+function erro(m,local){$("erro").classList.remove("hide");txt($("erTx"),m);$("soLocal").classList.toggle("hide",!local);$("erro").scrollIntoView({block:"center"})}
+async function vai(){const s=sess(),b=$("apagar");b.disabled=true;b.textContent="Apagando…";$("erro").classList.add("hide");
+ try{if(s)await apagaConta(s);await apagaLocal();fim(!!s)}
+ catch(e){b.disabled=false;b.textContent="Apagar meus dados";
+  if(e.rede)erro(e.message,false);
+  else if(["INVALID_REFRESH_TOKEN","TOKEN_EXPIRED","USER_NOT_FOUND","USER_DISABLED","CREDENTIAL_TOO_OLD_LOGIN_AGAIN"].includes(e.c))erro("A sessão da conta neste aparelho expirou, então não deu para apagar a conta daqui. Abra o jogo, entre de novo na conta e use Minha conta › Apagar minha conta. Se preferir, apague agora só os dados deste aparelho.",true);
+  else erro("O servidor não respondeu como esperado. Nada foi apagado. Tente de novo em alguns minutos.",false)}}
+$("apagar").onclick=()=>{const s=sess();txt($("dTx"),s?"Isso apaga a sua conta, o progresso guardado nela, seu nome no ranking e todo o progresso deste aparelho. Não dá para desfazer.":"Isso apaga todo o progresso deste aparelho. Não dá para desfazer.");$("dlg").classList.remove("hide");$("dNao").focus()};
+$("dNao").onclick=()=>$("dlg").classList.add("hide");$("dlg").onclick=e=>{if(e.target===$("dlg"))$("dlg").classList.add("hide")};
+addEventListener("keydown",e=>{if(e.key==="Escape")$("dlg").classList.add("hide")});
+$("dSim").onclick=()=>{$("dlg").classList.add("hide");vai()};$("erDe").onclick=vai;
+$("soLocal").onclick=async()=>{await apagaLocal();fim(false)};
+mostra()})();
+</script>
+</body></html>
