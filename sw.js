@@ -1,5 +1,5 @@
-const VERSAO = "trilha-v34";
-const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./maskable-512.png", "./apple-touch-icon.png", "./favicon-32.png"];
+const VERSAO = "trilha-v35";
+const ARQUIVOS = ["./", "./index.html", "./manifest.webmanifest", "./icon-192_1.png", "./icon-512_1.png", "./maskable-512_1.png", "./apple-touch-icon_1.png", "./favicon-32_1.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSAO).then(c => c.addAll(ARQUIVOS).then(() => c.add("./arte.js?v=29").catch(() => {}))).then(() => self.skipWaiting()));
 });
