@@ -1027,6 +1027,7 @@ body.rm .duBx span,body.rm .zBau,body.rm .duI{animation:none!important}
 .hrX{position:absolute;right:2px;top:2px;width:30px;height:30px;display:grid;place-items:center;background:#b02438;color:#fff;font:700 14px/1 system-ui;font-style:normal;border:2px solid #1c0e18}
 .hrN .esM,.hrC .esM{display:grid;place-items:center;font-size:30px}
 /* ---- v32 ---- */
+.faleA{display:inline-flex!important;align-items:center;min-height:46px;line-height:1.2!important;padding:0 16px!important;margin:6px 4px;background:#0008;border:2px solid #f8ead055;text-decoration:none;color:var(--paper)!important;font-size:16px}#goFale span{overflow-wrap:anywhere}
 .zNo,.cdLugar,#cdLugar{font-family:"Atkinson Hyperlegible",system-ui,sans-serif!important}.zNo{font-weight:700;font-size:5.8px}
 #duel{padding:0;flex-direction:column;align-items:stretch;justify-content:flex-start;background:#1f1826}
 .duAr{position:relative;flex:1 1 44%;min-height:216px;max-height:440px;overflow:hidden;border-bottom:4px solid #c8923c;background:#3a2a4a}
@@ -1308,7 +1309,7 @@ body.rm .hv,body.rm .mon .sp,body.rm #arBg .rays,body.rm #arBg .fog,body.rm #arB
   <button class="pb r full" id="errPlay">Treinar só os erros ▸</button>
 </section>
 
-<p style="color:var(--gray);font-size:15px;text-align:center;margin-top:18px">Questões de provas anteriores, com banca, órgão e ano. "Adaptada" quer dizer que o texto foi reescrito sem mudar o que é cobrado nem o gabarito. Seu progresso fica salvo neste aparelho.<br><a href="privacidade.html" style="color:var(--gray)">Privacidade</a> · <a href="apagar-conta.html" style="color:var(--gray)">Apagar conta e dados</a></p>
+<p style="color:var(--gray);font-size:15px;text-align:center;margin-top:18px">Questões de provas anteriores, com banca, órgão e ano. "Adaptada" quer dizer que o texto foi reescrito sem mudar o que é cobrado nem o gabarito. Seu progresso fica salvo neste aparelho.<br><a href="privacidade.html" style="color:var(--gray)">Privacidade</a> · <a href="apagar-conta.html" style="color:var(--gray)">Apagar conta e dados</a> · <a class="faleA" href="mailto:trilhaconcursosup@gmail.com?subject=Trilha%20do%20Concurso" style="color:var(--gray)">Fale com a gente</a></p>
 </div>
 
 <script src="arte.js?v=29" onerror="window.ARTE=null"></script>
@@ -4936,7 +4937,7 @@ function trTraco(n,topo){const S=[],R=20,add=(x,y)=>{const u=S[S.length-1];if(!u
 // distância de cada ponto do mapa até a estrada (na escala do desenho)
 function trDist(S,q,W,h,n){const D=new Float32Array(W*h).fill(99),L=new Float32Array(W*h),G=13;const por=(X,Y,e)=>{const x0=Math.max(0,Math.ceil(X-G)),x1=Math.min(W-1,Math.floor(X+G)),y0=Math.max(0,Math.ceil(Y-G)),y1=Math.min(h-1,Math.floor(Y+G));for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){const v=Math.hypot(x-X,y-Y)+e,i=y*W+x;if(v<D[i]){D[i]=v;L[i]=(X-x)+(Y-y)}}};
  for(const [x,y] of S)por(x/q,y/q,0);n.forEach(k=>{const a=k.x/q,b=k.h/q,m=Math.ceil(Math.abs(b-a));for(let i=0;i<=m;i++)por(a+(b-a)*i/m,k.f/q-1.5,3.4)});return {D,L}}
-const ARTV="4102a6e4f0";
+const ARTV="f2be235144";
 let AFIM=null;
 // ===================== DESENHO FORA DA TELA: dois processos (imagens e filme) + imagens guardadas no aparelho =====================
 const BLANK="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
@@ -5870,8 +5871,8 @@ if(!IW)document.addEventListener("keydown",e=>{if(curV!=="quiz"||!G||G.done||!$(
 ACH.push(["tor20","Alpinista","Chegue ao andar 20 da torre"],["sem1","Caçador da semana","Vença um chefe da semana"],["red1","Boa pena","Conclua um treino de redação"]);
 
 // ---- menu enxuto: à vista só revisão e erros; o resto fica em "Mais"
-HD.menu=()=>{$("goDiary").innerHTML="Diário e conquistas<span>seus acertos por matéria</span>";$("goTips").innerHTML="Como passar de verdade<span>rotina e jeito de estudar</span>";const s=$("sideBtns"),d=document.createElement("details");d.id="maisD";d.className="misD";d.innerHTML="<summary>Mais opções</summary>";
- [["Treinar",["goBlitz","goSim","goRd"]],["Meu progresso",["goDiary","goRl","goBk"]],["Com amigos",["goDs","goCd"]],["Ajuda e história",["goTips","goStory","goAv"]]].forEach(([t,l])=>{const h=document.createElement("h3");h.textContent=t;const g=document.createElement("div");g.className="side";l.forEach(i=>{const b=$(i);b.classList.remove("full");b.removeAttribute("style");const n=[...b.childNodes].find(x=>x.nodeType===3);if(n)n.nodeValue=n.nodeValue.replace(/^[^A-Za-zÀ-ú]+/,"");g.append(b)});if(l.length%2)g.lastChild.classList.add("full");d.append(h,g)});
+HD.menu=()=>{if(!$("goFale")){const b=document.createElement("button");b.id="goFale";b.className=$("goTips").className;b.innerHTML="Fale com a gente<span>trilhaconcursosup@gmail.com</span>";b.onclick=()=>{try{navigator.clipboard.writeText("trilhaconcursosup@gmail.com").then(()=>toast("📋 E-mail copiado: trilhaconcursosup@gmail.com"),()=>{})}catch(e){}location.href="mailto:trilhaconcursosup@gmail.com?subject=Trilha%20do%20Concurso"};$("goTips").after(b)}$("goDiary").innerHTML="Diário e conquistas<span>seus acertos por matéria</span>";$("goTips").innerHTML="Como passar de verdade<span>rotina e jeito de estudar</span>";const s=$("sideBtns"),d=document.createElement("details");d.id="maisD";d.className="misD";d.innerHTML="<summary>Mais opções</summary>";
+ [["Treinar",["goBlitz","goSim","goRd"]],["Meu progresso",["goDiary","goRl","goBk"]],["Com amigos",["goDs","goCd"]],["Ajuda e história",["goTips","goStory","goAv","goFale"]]].forEach(([t,l])=>{const h=document.createElement("h3");h.textContent=t;const g=document.createElement("div");g.className="side";l.forEach(i=>{const b=$(i);b.classList.remove("full");b.removeAttribute("style");const n=[...b.childNodes].find(x=>x.nodeType===3);if(n)n.nodeValue=n.nodeValue.replace(/^[^A-Za-zÀ-ú]+/,"");g.append(b)});if(l.length%2)g.lastChild.classList.add("full");d.append(h,g)});
  $("goW").classList.add("full");s.prepend($("goW"));if(CT.on){const r=document.createElement("button");r.id="goRk";r.className="pb g full";r.innerHTML="Ranking<span>semana, pontos e níveis</span>";r.onclick=()=>{audioOn();rankDlg()};s.append(r)}s.append(d)};
 // ===================== RANKING PÚBLICO (usa o mesmo Firebase do login) =====================
 // semana: guarda quanto XP você tinha na segunda-feira
